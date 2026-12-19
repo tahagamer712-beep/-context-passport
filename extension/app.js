@@ -8,7 +8,7 @@
   var T = {
     ar: {
       title: 'اكتب من أنت مرة وحدة، وخذه لأي AI',
-      lead: 'كل مرة تبدأ محادثة جديدة تعيد نفس الشرح. عبّي الصفحات مرة، وانسخ النص الجاهز للصقه بأي أداة: Claude أو ChatGPT أو Gemini أو غيرها.',
+      lead: 'كل مرة تبدأ محادثة جديدة تعيد نفس الشرح. عبّي الصفحات مرة، وانسخ النص الجاهز للصقه بأي أداة: ChatGPT أو Gemini أو غيرها.',
       h_prof: 'ملفاتك', l_plabel: 'اسم هذا الملف', p_plabel: 'مثال: شغل', p_add: '+ ملف جديد', p_del: 'حذف هذا الملف', p_del2: 'اضغط مرة ثانية للحذف',
       p_hint: 'اعمل ملف لكل جانب من حياتك: شغل، دراسة، مشروع. كل واحد يطلع له نص خاص.', p_def: 'ملف ', p_max: 'وصلت للحد الأقصى من الملفات',
       h_who: 'من أنت', l_name: 'الاسم أو كيف تحب أناديك', l_role: 'شنو شغلك أو دراستك', l_project: 'شنو تشتغل عليه هذه الفترة', l_level: 'خبرتك بمجالك',
@@ -34,7 +34,7 @@
     },
     en: {
       title: 'Say who you are once. Take it to any AI.',
-      lead: 'Every new chat means explaining yourself again. Fill in the pages once, then copy the ready text into any tool: Claude, ChatGPT, Gemini or another.',
+      lead: 'Every new chat means explaining yourself again. Fill in the pages once, then copy the ready text into any tool: ChatGPT, Gemini or another.',
       h_prof: 'Your profiles', l_plabel: 'Name of this profile', p_plabel: 'e.g. Work', p_add: '+ New profile', p_del: 'Delete this profile', p_del2: 'Press again to delete',
       p_hint: 'Make one profile for each side of your life: work, study, a project. Each one gets its own text.', p_def: 'Profile ', p_max: 'You reached the maximum number of profiles',
       h_who: 'Who you are', l_name: 'Name, or what to call you', l_role: 'What you do or study', l_project: 'What you are working on now', l_level: 'Experience in your field',

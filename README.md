@@ -5,7 +5,7 @@
 
 ![Context Passport demo](assets/demo.svg)
 
-Every new AI chat starts from zero — who you are, what you work on, how you like answers. Context Passport lets you fill in a profile **once** and gives you a ready-to-paste text for ChatGPT, Claude, Gemini, or any other AI tool.
+Every new AI chat starts from zero — who you are, what you work on, how you like answers. Context Passport lets you fill in a profile **once** and gives you a ready-to-paste text for ChatGPT, Gemini, or any other AI tool.
 
 No account. No server. No tracking. Everything stays in your own browser.
 

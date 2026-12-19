@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Context Passport</title>
+<style>
+:root{--bg:#f7f9f8;--ink:#13232b;--soft:#4b5d65;--line:#c6d1d1;--accent:#c4372c;--field:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15252c;--ink:#e5eeee;--soft:#9db1b6;--line:#2b4048;--accent:#ff7366;--field:#0f1c21;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;width:340px;padding:14px;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,"Segoe UI",Tahoma,sans-serif}
+h1{font-size:15px;margin:0 0 10px;letter-spacing:.04em}
+select{width:100%;margin-bottom:8px;padding:7px 8px;font:inherit;background:var(--field);color:inherit;border:1px solid var(--line);border-radius:4px}
+.mode{display:flex;gap:6px;margin-bottom:8px}
+.mode label{flex:1;position:relative}
+.mode input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mode span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:4px;padding:4px;background:var(--field)}
+.mode input:checked+span{border-color:var(--ink);font-weight:600}
+.mode input:focus-visible+span,button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{width:100%;height:150px;resize:none;font:12px/1.6 ui-monospace,Consolas,monospace;background:var(--field);color:inherit;border:1px solid var(--line);border-radius:4px;padding:8px;direction:auto}
+.row{display:flex;gap:8px;margin-top:8px}
+button{flex:1;border:0;border-radius:4px;padding:9px 8px;font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);font-weight:500}
+button:disabled{opacity:.4;cursor:not-allowed}
+#msg{min-height:1.4em;margin:8px 0 0;font-size:12.5px;color:var(--soft)}
+#edit{width:100%;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>Context Passport</h1>
+<select id="prof" aria-label="Profile"></select>
+<div class="mode" role="radiogroup">
+  <label><input type="radio" name="v" id="v-full" checked><span id="t-full">Full</span></label>
+  <label><input type="radio" name="v" id="v-compact"><span id="t-compact">Compact</span></label>
+</div>
+<textarea id="txt" readonly aria-label="Profile text"></textarea>
+<div class="row">
+  <button type="button" id="insert"></button>
+  <button type="button" id="copy" class="ghost"></button>
+</div>
+<p id="msg" role="status"></p>
+<button type="button" id="edit" class="ghost"></button>
+<script src="popup.js"></script>
+</body>
+</html>

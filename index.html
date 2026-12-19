@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Passport</title>
+<meta name="description" content="Fill in a profile once and get a ready-to-paste text for any AI assistant (Claude, ChatGPT, Gemini). Multiple profiles, Arabic and English, everything stays in your browser.">
+<meta name="theme-color" content="#13232b">
+<meta property="og:title" content="Context Passport">
+<meta property="og:description" content="Say who you are once. Take it to any AI.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Passport">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout idea: a passport. Form pages on one side, the stamped page you carry to any AI on the other. */
+:root{--bg:#e9eeed;--panel:#f7f9f8;--ink:#13232b;--soft:#4b5d65;--line:#c6d1d1;--accent:#c4372c;--accent-ink:#fff;--field:#fff;--mono:"IBM Plex Mono",ui-monospace,monospace;--display:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e191e;--panel:#15252c;--ink:#e5eeee;--soft:#9db1b6;--line:#2b4048;--accent:#ff7366;--accent-ink:#1a0b09;--field:#0f1c21;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e191e;--panel:#15252c;--ink:#e5eeee;--soft:#9db1b6;--line:#2b4048;--accent:#ff7366;--accent-ink:#1a0b09;--field:#0f1c21;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px 28px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.langs{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;padding:6px 16px;cursor:pointer;font-weight:500}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.02em;max-width:16ch}
+.hero p{max-width:58ch;color:var(--soft);font-size:1.1rem;margin:14px 0 0}
+</style>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Context Passport</span>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" id="lang-ar" aria-pressed="true">العربية</button>
+      <button type="button" id="lang-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+  <section class="hero">
+    <h1 data-i="title">اكتب من أنت مرة وحدة، وخذه لأي AI</h1>
+    <p data-i="lead">كل مرة تبدأ محادثة جديدة تعيد نفس الشرح. عبّي الصفحات مرة، وانسخ النص الجاهز للصقه بأي أداة: Claude أو ChatGPT أو Gemini أو غيرها.</p>
+  </section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:36px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pages{display:flex;flex-direction:column;gap:18px}
+.page{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 20px 22px}
+.page h2{font-size:1.15rem;display:flex;gap:10px;align-items:baseline;margin-bottom:14px}
+.page h2 small{font-family:var(--mono);font-weight:400;color:var(--soft);font-size:12px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fld:last-child{margin-bottom:0}
+.fld label,.fld .lab{font-weight:600;font-size:.92rem}
+.fld .hint{color:var(--soft);font-size:.82rem;font-weight:400}
+input[type=text],select,textarea{width:100%;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:9px 11px}
+textarea{resize:vertical;min-height:76px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;border:1.5px solid var(--line);background:var(--field);border-radius:999px;padding:5px 14px;font-size:.92rem}
+.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.warn{font-size:.85rem;color:var(--soft);border-inline-start:3px solid var(--accent);padding-inline-start:10px;margin:2px 0 0}
+</style>
+  <main class="grid">
+    <div class="pages">
+      <style>
+.profiles{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px 18px}
+.profiles h2{font-size:1.15rem;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{border:1.5px solid var(--line);background:var(--field);border-radius:999px;padding:5px 14px;cursor:pointer;font-size:.92rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.profiles .hint{color:var(--soft);font-size:.82rem;margin:10px 0 0}
+</style>
+      <section class="profiles" aria-labelledby="h-prof">
+        <h2 id="h-prof" data-i="h_prof">ملفاتك</h2>
+        <div class="tabs" id="tabs"></div>
+        <div class="fld"><label for="p-label" data-i="l_plabel">اسم هذا الملف</label><input type="text" id="p-label" data-ph="p_plabel" maxlength="40" autocomplete="off"></div>
+        <div class="prow">
+          <button type="button" class="btn ghost" id="p-add" data-i="p_add">+ ملف جديد</button>
+          <button type="button" class="btn ghost" id="p-del" data-i="p_del">حذف هذا الملف</button>
+        </div>
+        <p class="hint" data-i="p_hint">اعمل ملف لكل جانب من حياتك: شغل، دراسة، مشروع. كل واحد يطلع له نص خاص.</p>
+      </section>
+      <div class="fields">
+      <section class="page" aria-labelledby="h-who">
+        <h2 id="h-who"><span data-i="h_who">من أنت</span><small>01</small></h2>
+        <div class="fld"><label for="f-name" data-i="l_name">الاسم أو كيف تحب أناديك</label><input type="text" id="f-name" data-ph="p_name" autocomplete="off"></div>
+        <div class="fld"><label for="f-role" data-i="l_role">شنو شغلك أو دراستك</label><input type="text" id="f-role" data-ph="p_role" autocomplete="off"></div>
+        <div class="fld"><label for="f-project" data-i="l_project">شنو تشتغل عليه هذه الفترة</label><textarea id="f-project" rows="2" data-ph="p_project"></textarea></div>
+        <div class="fld"><label for="f-level" data-i="l_level">خبرتك بمجالك</label>
+          <select id="f-level"><option value="" data-i="lv_none">ما أريد أحدد</option><option value="beginner" data-i="lv_b">مبتدئ</option><option value="mid" data-i="lv_m">متوسط</option><option value="expert" data-i="lv_e">خبير</option></select></div>
+        <div class="fld"><label for="f-langs" data-i="l_langs">اللغات اللي تتكلمها</label><input type="text" id="f-langs" data-ph="p_langs" autocomplete="off"></div>
+      </section>
+
+      <section class="page" aria-labelledby="h-how">
+        <h2 id="h-how"><span data-i="h_how">كيف تريد الأجوبة</span><small>02</small></h2>
+        <div class="fld"><span class="lab" data-i="l_style">اختر اللي يناسبك</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="s-concise"><span data-i="s_concise">مختصرة</span></label>
+            <label class="chip"><input type="checkbox" id="s-detailed"><span data-i="s_detailed">مفصّلة</span></label>
+            <label class="chip"><input type="checkbox" id="s-steps"><span data-i="s_steps">خطوة بخطوة</span></label>
+            <label class="chip"><input type="checkbox" id="s-direct"><span data-i="s_direct">صريحة</span></label>
+            <label class="chip"><input type="checkbox" id="s-examples"><span data-i="s_examples">مع أمثلة</span></label>
+            <label class="chip"><input type="checkbox" id="s-plain"><span data-i="s_plain">بلغة بسيطة</span></label>
+          </div></div>
+        <div class="fld"><label for="f-avoid" data-i="l_avoid">شنو تريده يتجنبه</label><input type="text" id="f-avoid" data-ph="p_avoid" autocomplete="off"></div>
+        <div class="fld"><label for="f-other" data-i="l_other">أي شي ثاني يفيد</label><textarea id="f-other" rows="3" data-ph="p_other"></textarea><span class="hint" data-i="h_other">كل سطر معلومة وحدة.</span></div>
+        <p class="warn" data-i="warn">لا تكتب هنا كلمات مرور أو أرقام بطاقات أو هويات. النص يروح لأي AI تلصقه فيه.</p>
+      </section>
+      </div>
+    </div>
+
+<style>
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:860px){.side{position:static}}
+.out{position:relative;background:var(--panel);border:2px solid var(--ink);border-radius:6px;padding:20px 20px 16px}
+.out h2{font-size:1.15rem;margin-bottom:4px}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:1px 8px;margin-bottom:10px}
+.tag[hidden]{display:none}
+.mode{display:flex;gap:6px;margin:10px 0}
+.mode label{flex:1;position:relative}
+.mode input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mode span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:4px;padding:6px 8px;font-size:.92rem;background:var(--field)}
+.mode input:checked+span{border-color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--ink)}
+.mode input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+#out{width:100%;min-height:300px;font-family:var(--mono);font-size:13.5px;line-height:1.65;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:12px;resize:vertical;direction:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.count{font-family:var(--mono);font-size:12px;color:var(--soft)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:10px 20px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:7px 14px;font-weight:500}
+.stamp{position:absolute;inset-block-start:-18px;inset-inline-end:14px;transform:rotate(-8deg);border:3px double var(--accent);color:var(--accent);border-radius:8px;padding:4px 12px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--bg);opacity:.95}
+.saved{font-size:.85rem;color:var(--soft);margin:0}
+@media (max-width:860px){#out{min-height:200px}}
+</style>
+    <aside class="side">
+      <section class="out" aria-labelledby="h-out">
+        <div class="stamp" data-i="stamp">محفوظ بمتصفحك فقط</div>
+        <h2 id="h-out" data-i="h_out">النص الجاهز</h2>
+        <span class="tag" id="example-tag" data-i="example">مثال. عبّي الحقول ليصير نصك</span>
+        <div class="mode" role="radiogroup" aria-label="Format">
+          <label><input type="radio" name="variant" id="v-full" checked><span data-i="v_full">كامل</span></label>
+          <label><input type="radio" name="variant" id="v-compact"><span data-i="v_compact">مضغوط</span></label>
+        </div>
+        <textarea id="out" readonly aria-label="Output" rows="14"></textarea>
+        <div class="bar">
+          <span class="count" id="count" aria-live="polite"></span>
+          <button type="button" class="btn" id="copy" data-i="copy">انسخ النص</button>
+        </div>
+        <p class="hint" id="how" style="color:var(--soft);font-size:.85rem;margin:12px 0 0" data-i="how">الصقه بأول رسالة بمحادثة جديدة، أو بخانة التعليمات المخصصة إذا الأداة عندها واحدة.</p>
+      </section>
+
+<style>
+details.bk{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+details.bk summary{cursor:pointer;font-weight:600}
+details.bk textarea{font-family:var(--mono);font-size:12px;min-height:110px;margin-top:10px;direction:ltr;text-align:left}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.msg{font-size:.85rem;color:var(--soft);min-height:1.3em;margin:8px 0 0}
+</style>
+      <details class="bk">
+        <summary data-i="bk_h">نسخة احتياطية وتنقل بين الأجهزة</summary>
+        <p class="msg" style="min-height:0" data-i="bk_p">بياناتك محفوظة بهذا المتصفح فقط. انسخ هذا النص واحتفظ به، وبأي جهاز ثاني الصقه واضغط استرجاع.</p>
+        <textarea id="bk" aria-label="Backup" spellcheck="false"></textarea>
+        <div class="row">
+          <button type="button" class="btn ghost" id="bk-copy" data-i="bk_copy">انسخ النسخة</button>
+          <button type="button" class="btn ghost" id="bk-load" data-i="bk_load">استرجع من الصندوق</button>
+          <label class="btn ghost" for="bk-file" style="cursor:pointer" data-i="bk_file">من ملف</label>
+          <input type="file" id="bk-file" accept=".json,application/json" hidden>
+          <button type="button" class="btn ghost" id="clear" data-i="clear">مسح كل شي</button>
+        </div>
+        <p class="msg" id="status" role="status"></p>
+      </details>
+    </aside>
+  </main>
+  <footer style="margin-top:40px;color:var(--soft);font-size:.88rem;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between">
+    <span data-i="foot">مفتوح المصدر. بياناتك ما تطلع من جهازك.</span>
+    <a href="https://github.com/tahagamer712-beep/-context-passport" style="color:inherit">GitHub</a>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

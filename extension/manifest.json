@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Context Passport",
+  "version": "0.2.0",
+  "description": "Save your profile once. Insert it into any AI chat box with one click. Everything stays in your browser.",
+  "action": { "default_popup": "popup.html", "default_title": "Context Passport" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "permissions": ["activeTab", "scripting"],
+  "icons": { "192": "icons/icon-192.png", "512": "icons/icon-512.png" }
+}

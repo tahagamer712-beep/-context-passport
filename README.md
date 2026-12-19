@@ -3,14 +3,22 @@
 **Say who you are once. Take it to any AI.**
 **اكتب من أنت مرة وحدة، وخذه لأي AI.**
 
-Every new chat with an AI assistant starts from zero. Context Passport lets you fill in a profile once (what you do, what you work on, how you like answers) and gives you a ready-to-paste text for Claude, ChatGPT, Gemini or any other tool.
+![Context Passport demo](assets/demo.svg)
 
-- No account, no server, no tracking. Everything is saved in your own browser.
-- Several profiles (work, study, a project), each with its own text.
-- Full or compact text, for a first message or for a "custom instructions" box.
-- Arabic (right to left) and English.
-- Backup and restore as plain JSON, to move between devices.
-- Installable on a phone home screen. Optional browser extension that inserts the text into a chat box.
+Every new AI chat starts from zero — who you are, what you work on, how you like answers. Context Passport lets you fill in a profile **once** and gives you a ready-to-paste text for ChatGPT, Claude, Gemini, or any other AI tool.
+
+No account. No server. No tracking. Everything stays in your own browser.
+
+## Why
+
+- **Stop re-introducing yourself.** One profile, pasted in seconds, works in every AI.
+- **Private by design.** Local-only storage — nothing is sent anywhere, ever.
+- **Several profiles.** Work, study, a side project — each with its own text.
+- **Full or compact.** A complete first message, or a short version for "custom instructions" boxes.
+- **Arabic (RTL) and English.** Built bilingual from the start.
+- **Yours to move.** Backup and restore as plain JSON between devices.
+- **On your phone.** Installable to the home screen (PWA), works offline.
+- **Browser extension.** Optional Chrome/Edge/Brave extension that inserts the text straight into a chat box.
 
 ## Use it
 
@@ -40,6 +48,11 @@ Your profile is stored in the browser's local storage on your device. Nothing is
 | `manifest.webmanifest`, `icons/` | Home screen install |
 | `extension/` | Browser extension (popup plus the same page as its options page) |
 | `tools/build_extension.py` | Copies the website files into `extension/` |
+| `assets/demo.svg` | Animated demo used in this README |
+
+## Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If Context Passport saves you a re-introduction, a ⭐ helps other people find it.
 
 ## License
 
@@ -51,11 +64,13 @@ MIT
 
 **شنو هذا؟** صفحة تعبّي فيها ملفك مرة وحدة (شغلك، شنو تشتغل عليه، كيف تحب الأجوبة) وتطلع لك نص جاهز تلصقه بأي أداة ذكاء اصطناعي، فما تحتاج تشرح نفسك من الصفر كل محادثة.
 
-- بدون حساب وبدون سيرفر. كل شي ينحفظ بمتصفحك.
+- بدون حساب وبدون سيرفر وبدون تتبع. كل شي ينحفظ بمتصفحك بس.
 - تقدر تسوي أكثر من ملف: شغل، دراسة، مشروع.
-- نص كامل أو مضغوط.
+- نص كامل أو مضغوط لخانات «التعليمات المخصصة».
 - عربي وإنجليزي.
-- نسخة احتياطية لنقل بياناتك بين الأجهزة.
+- نسخة احتياطية JSON لنقل بياناتك بين الأجهزة.
+- ينثبت على شاشة التلفون ويشتغل بدون إنترنت.
+- إضافة متصفح اختيارية تدخل النص مباشرة بصندوق المحادثة.
 
 **على الآيفون:** افتح الصفحة بـSafari، اضغط زر المشاركة، ثم **إضافة إلى الشاشة الرئيسية**.
 
